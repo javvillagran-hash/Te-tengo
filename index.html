@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASTA DE COBROS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .popup {
+            position: fixed;
+            background: #ff4757;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            max-width: 400px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            animation: bounce 0.5s ease;
+        }
+        .popup h2 {
+            margin: 0 0 10px 0;
+            color: #fff;
+        }
+        .popup p {
+            margin: 0;
+        }
+        .close-btn {
+            background: #fff;
+            color: #ff4757;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .close-btn:hover {
+            background: #f0f0f0;
+        }
+        .main-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #2ed573;
+            color: white;
+            padding: 40px 60px;
+            border-radius: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            z-index: 2000;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .warning-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-message" id="mainMessage">
+        <div class="warning-icon">⚠️</div>
+        <h2>¡ALERTA DE COBRO!</h2>
+        <p>¿Te parece divertido molestarme?</p>
+        <p style="font-size: 16px; margin-top: 15px;">
+            Esto podría exponer tu dispositivo a malware y pérdida de datos importantes ;)
+        </p>
+        <button class="close-btn" onclick="closeAll()">Entendido, cerrar</button>
+    </div>
+
+    <script>
+        const messages = [
+            "⚠️ Link de dudosa procedencia detected!",
+            "🚫 NO abras links desconocidos!",
+            "💀 Malware podría estar en tu dispositivo",
+            "🔒 Tus datos personales podrían ser robados",
+            "⚡ Pueden haber cositas nuevas en tu dispositivo",
+            "🛡️ Protege tu dispositivo ahora!",
+            "❌ Nunca confíes en links desconocidos",
+            "🎯 Las estafas te buscan a ti"
+        ];
+
+        let popupCount = 0;
+        const maxPopups = 15;
+
+        function createPopup() {
+            if (popupCount >= maxPopups) return;
+
+            const popup = document.createElement('div');
+            popup.className = 'popup';
+            popup.innerHTML = `
+                <h2>⚠️ SEGURIDAD DIGITAL</h2>
+                <p>${messages[popupCount % messages.length]}</p>
+                <button class="close-btn" onclick="this.parentElement.remove()">Cerrar</button>
+            `;
+
+            // Posición aleatoria pero visible
+            const x = Math.random() * (window.innerWidth - 420) + 10;
+            const y = Math.random() * (window.innerHeight - 200) + 10;
+            popup.style.left = x + 'px';
+            popup.style.top = y + 'px';
+
+            document.body.appendChild(popup);
+            popupCount++;
+
+            // Crear más popups rápidamente
+            if (popupCount < maxPopups) {
+                setTimeout(createPopup, 300);
+            }
+        }
+
+        function closeAll() {
+            document.querySelectorAll('.popup').forEach(p => p.remove());
+            document.getElementById('mainMessage').remove();
+        }
+
+        // Iniciar popups automáticamente
+        setTimeout(createPopup, 500);
+
+        // Auto cerrar después de 3 minutos
+        setTimeout(() => {
+            if (document.getElementById('mainMessage')) {
+                closeAll();
+            }
+        }, 180000); // 3 minutos
+    </script>
+</body>
+</html>
